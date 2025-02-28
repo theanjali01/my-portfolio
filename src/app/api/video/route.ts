@@ -1,9 +1,8 @@
+import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { NextResponse } from "next/server";
 
-export async function GET(req: Request) {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function GET() {
   try {
     const videoPath = path.join(process.cwd(), "src/private/videos/comingsoon.mp4");
 
@@ -12,17 +11,16 @@ export async function GET(req: Request) {
     }
 
     const fileStream = fs.createReadStream(videoPath);
+    const stat = fs.statSync(videoPath);
 
-    return new Response(fileStream, {
+    return new Response(fileStream as any, {
       headers: {
         "Content-Type": "video/mp4",
+        "Content-Length": stat.size.toString(),
         "Accept-Ranges": "bytes",
-        "Cache-Control": "no-store",
-        "Content-Disposition": "inline",
       },
     });
-  } catch (error) {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    return NextResponse.json({ error: "Error streaming video" }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
