@@ -22,6 +22,7 @@ export async function GET() {
       },
     });
   } catch (error) {
+    console.error("Error serving video:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
