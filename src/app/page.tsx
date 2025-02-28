@@ -24,7 +24,7 @@ export default function Home() {
     <div className="fixed inset-0 w-screen h-screen overflow-hidden p-0 m-0">
       {isClient && (
         <ReactPlayer
-          url="/videos/comingsoon.mp4"
+          url="/api/video"
           width="100vw"
           height="100vh"
           loop
