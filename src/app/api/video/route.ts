@@ -1,26 +1,30 @@
+import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { NextResponse } from "next/server";
 
-export async function GET(req: Request) {
+export async function GET() {
   try {
     const videoPath = path.join(process.cwd(), "src/private/videos/comingsoon.mp4");
-
-    if (!fs.existsSync(videoPath)) {
-      return NextResponse.json({ error: "Video not found" }, { status: 404 });
-    }
-
+    const stat = fs.statSync(videoPath);
     const fileStream = fs.createReadStream(videoPath);
 
-    return new Response(fileStream, {
-      headers: {
-        "Content-Type": "video/mp4",
-        "Accept-Ranges": "bytes",
-        "Cache-Control": "no-store",
-        "Content-Disposition": "inline",
+    const readableStream = new ReadableStream({
+      start(controller) {
+        fileStream.on("data", (chunk) => controller.enqueue(chunk));
+        fileStream.on("end", () => controller.close());
+        fileStream.on("error", (err) => controller.error(err));
       },
     });
-  } catch (error) {
-    return NextResponse.json({ error: "Error streaming video" }, { status: 500 });
+
+    return new Response(readableStream, {
+      headers: {
+        "Content-Type": "video/mp4",
+        "Content-Length": stat.size.toString(),
+        "Accept-Ranges": "bytes",
+      },
+    });
+  } catch (_error) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    return NextResponse.json({ error: "Error fetching video" }, { status: 500 });
   }
 }
