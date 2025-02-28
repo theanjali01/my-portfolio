@@ -13,14 +13,15 @@ export async function GET() {
     const fileStream = fs.createReadStream(videoPath);
     const stat = fs.statSync(videoPath);
 
-    return new Response(fileStream as any, {
+    // Return a Response with the ReadableStream as the body
+    return new Response(fileStream, {
       headers: {
         "Content-Type": "video/mp4",
         "Content-Length": stat.size.toString(),
         "Accept-Ranges": "bytes",
       },
     });
-  } catch {
+  } catch (error) {
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
