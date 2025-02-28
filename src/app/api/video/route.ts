@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 export async function GET(req: Request) {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   try {
-    const videoPath = path.join(process.cwd(), "private/videos/comingsoon.mp4");
+    const videoPath = path.join(process.cwd(), "src/private/videos/comingsoon.mp4");
 
     if (!fs.existsSync(videoPath)) {
       return NextResponse.json({ error: "Video not found" }, { status: 404 });
