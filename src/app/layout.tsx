@@ -14,12 +14,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anjalishrestha.com.np"),
-  title: "Anjali Shrestha — Developer & Wanderer",
-  description: "Software developer by day, traveler by heart. Building things and exploring places across Nepal.",
+  title: "Anjali Shrestha — Software Developer",
+  description: "Software developer based in Nepal. Building web applications with React, Next.js, and modern technologies.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Anjali Shrestha — Developer & Wanderer",
-    description: "Software developer by day, traveler by heart. Building things and exploring places across Nepal.",
+    title: "Anjali Shrestha — Software Developer",
+    description: "Software developer based in Nepal. Building web applications with React, Next.js, and modern technologies.",
     url: "https://anjalishrestha.com.np",
     siteName: "Anjali Shrestha",
     type: "website",

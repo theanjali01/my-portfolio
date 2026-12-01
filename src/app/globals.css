@@ -23,8 +23,6 @@
   box-sizing: border-box;
 }
 
-html, body {
-  overflow: hidden;
-  width: 100vw;
-  height: 100vh;
+html {
+  scroll-behavior: smooth;
 }
