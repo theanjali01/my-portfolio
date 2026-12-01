@@ -23,7 +23,7 @@ export default function Home() {
       {/* Video Background */}
       {isClient && (
         <ReactPlayer
-          url="/api/video"
+          url="/comingsoon.mp4"
           width="100vw"
           height="100vh"
           loop
