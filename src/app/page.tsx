@@ -3,257 +3,293 @@
 import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-  const [activeSection, setActiveSection] = useState(0);
+  const [booting, setBooting] = useState(true);
+  const [bootText, setBootText] = useState<string[]>([]);
+
+  const bootSequence = [
+    "ANJALI_OS v1.0.0",
+    "Loading modules...",
+    "├── creativity.exe ✓",
+    "├── code_skills.dll ✓",
+    "├── coffee_dependency.sys ✓",
+    "└── portfolio.app ✓",
+    "",
+    "All systems ready.",
+    "Welcome, visitor."
+  ];
 
   useEffect(() => {
-    setTimeout(() => setLoaded(true), 500);
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < bootSequence.length) {
+        setBootText(prev => [...prev, bootSequence[i]]);
+        i++;
+      } else {
+        clearInterval(interval);
+        setTimeout(() => setBooting(false), 800);
+      }
+    }, 200);
+    return () => clearInterval(interval);
   }, []);
 
-  return (
-    <div className={`min-h-screen bg-[#0a0a0a] text-white transition-opacity duration-1000 ${loaded ? 'opacity-100' : 'opacity-0'}`}>
+  if (booting) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center p-8">
+        <div className="font-mono text-green-400 text-sm md:text-base">
+          {bootText.map((line, i) => (
+            <div key={i} className="mb-1">
+              {line}
+              {i === bootText.length - 1 && <span className="animate-pulse">█</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
-      {/* Fixed Navigation Dots */}
-      <nav className="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3">
-        {['intro', 'about', 'work', 'connect'].map((section, i) => (
+  return (
+    <div className="min-h-screen bg-black text-white selection:bg-yellow-400 selection:text-black">
+
+      {/* Pac-Man Style Navigation */}
+      <nav className="fixed left-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4">
+        {[
+          { id: 'home', icon: '●' },
+          { id: 'about', icon: '●' },
+          { id: 'work', icon: '●' },
+          { id: 'connect', icon: '●' },
+        ].map((item, i) => (
           <a
-            key={section}
-            href={`#${section}`}
-            className={`w-3 h-3 rounded-full border-2 border-teal-400 transition-all hover:scale-125 ${activeSection === i ? 'bg-teal-400' : 'bg-transparent'}`}
-            aria-label={section}
-          />
+            key={item.id}
+            href={`#${item.id}`}
+            className="text-yellow-400 text-xl hover:scale-150 transition-transform hover:drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]"
+            title={item.id}
+          >
+            {item.icon}
+          </a>
         ))}
+        {/* Pac-Man */}
+        <div className="mt-4 text-2xl animate-bounce">
+          🟡
+        </div>
       </nav>
 
-      {/* Hero Section */}
-      <section id="intro" className="min-h-screen flex flex-col justify-center px-8 md:px-16 lg:px-24">
-        <div className="max-w-5xl">
-          <p className="text-teal-400 font-mono text-sm md:text-base mb-4 tracking-wider">
-            // SOFTWARE DEVELOPER
-          </p>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] mb-8">
-            TURNING
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500">
-              CODE
-            </span>
-            <br />
-            INTO CRAFT<span className="text-teal-400">.</span>
+      {/* Scanlines Overlay */}
+      <div className="fixed inset-0 pointer-events-none z-40 opacity-[0.03]"
+        style={{
+          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, black 2px, black 4px)'
+        }}
+      />
+
+      {/* Hero */}
+      <section id="home" className="min-h-screen flex items-center justify-center px-8 relative overflow-hidden">
+        {/* Pixel Grid Background */}
+        <div className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage: 'linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px)',
+            backgroundSize: '20px 20px'
+          }}
+        />
+
+        <div className="text-center relative z-10">
+          <div className="inline-block mb-6 px-4 py-2 border-2 border-yellow-400 text-yellow-400 font-mono text-sm animate-pulse">
+            PLAYER 1 READY
+          </div>
+
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tight"
+            style={{
+              fontFamily: 'system-ui',
+              textShadow: '4px 4px 0 #0ea5e9, 8px 8px 0 #8b5cf6'
+            }}>
+            ANJALI<span className="text-yellow-400">.</span>DEV
           </h1>
-          <p className="text-white/50 text-lg md:text-xl max-w-xl mb-12 font-light">
-            I build digital experiences that feel intentional,
-            look beautiful, and actually work.
-          </p>
-          <div className="flex gap-6 items-center">
-            <a
-              href="#work"
-              className="group flex items-center gap-3 text-sm font-mono uppercase tracking-wider hover:text-teal-400 transition-colors"
-            >
-              <span className="w-12 h-[1px] bg-white/30 group-hover:w-20 group-hover:bg-teal-400 transition-all" />
-              See my work
-            </a>
-          </div>
-        </div>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30">
-          <span className="text-xs font-mono uppercase tracking-widest">Scroll</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-white/30 to-transparent animate-pulse" />
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="min-h-screen flex items-center px-8 md:px-16 lg:px-24 py-32">
-        <div className="max-w-6xl w-full">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-teal-400 font-mono text-sm mb-4 tracking-wider">// ABOUT</p>
-              <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
-                I'M ANJALI<span className="text-teal-400">,</span>
-                <br />
-                <span className="text-white/40">A DEVELOPER</span>
-                <br />
-                FROM NEPAL<span className="text-teal-400">.</span>
-              </h2>
-              <p className="text-white/60 text-lg leading-relaxed mb-6">
-                I write code that solves problems. I design interfaces that people enjoy using.
-                I believe in building things with purpose—not just features, but experiences.
-              </p>
-              <p className="text-white/40 text-lg leading-relaxed">
-                When I'm away from the screen, I'm probably somewhere in the mountains,
-                writing in my journal, or learning something new.
-              </p>
-            </div>
-            <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-teal-500/20 to-purple-500/20 rounded-3xl border border-white/5 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">👩‍💻</div>
-                  <p className="text-white/40 font-mono text-sm">[ your photo here ]</p>
-                </div>
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 border border-teal-400/30 rounded-2xl" />
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 border border-purple-400/20 rounded-2xl" />
-            </div>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="mt-24 pt-16 border-t border-white/5">
-            <p className="text-white/30 font-mono text-sm mb-6 tracking-wider">// TOOLS I USE</p>
-            <div className="flex flex-wrap gap-4">
-              {["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS", "Git", "Vercel"].map((tech) => (
-                <span
-                  key={tech}
-                  className="px-4 py-2 border border-white/10 rounded-full text-white/60 text-sm hover:border-teal-400/50 hover:text-teal-400 transition-all cursor-default"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Work Section */}
-      <section id="work" className="min-h-screen px-8 md:px-16 lg:px-24 py-32">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-teal-400 font-mono text-sm mb-4 tracking-wider">// WORK</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-16">
-            SELECTED<br />
-            <span className="text-white/40">PROJECTS</span><span className="text-teal-400">.</span>
-          </h2>
-
-          <div className="space-y-8">
-            {/* Project 1 */}
-            <a
-              href="https://journal.anjalishrestha.com.np"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block p-8 md:p-12 bg-gradient-to-br from-white/[0.02] to-transparent border border-white/5 rounded-2xl hover:border-teal-400/30 transition-all"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                  <p className="text-teal-400 font-mono text-sm mb-2">01</p>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-2 group-hover:text-teal-400 transition-colors">
-                    Personal Journal
-                  </h3>
-                  <p className="text-white/50">
-                    A space for thoughts, travel stories, and life updates. Built with Next.js and PostgreSQL.
-                  </p>
-                </div>
-                <div className="flex items-center gap-4 text-white/30 group-hover:text-teal-400 transition-colors">
-                  <span className="font-mono text-sm uppercase tracking-wider">Visit</span>
-                  <span className="text-2xl group-hover:translate-x-2 transition-transform">→</span>
-                </div>
-              </div>
-            </a>
-
-            {/* Project 2 */}
-            <a
-              href="https://github.com/theanjali01/fitflow-gym-app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block p-8 md:p-12 bg-gradient-to-br from-white/[0.02] to-transparent border border-white/5 rounded-2xl hover:border-teal-400/30 transition-all"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
-                  <p className="text-teal-400 font-mono text-sm mb-2">02</p>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-2 group-hover:text-teal-400 transition-colors">
-                    FitFlow
-                  </h3>
-                  <p className="text-white/50">
-                    Fitness tracking app with workout logging, progress charts, and authentication.
-                  </p>
-                </div>
-                <div className="flex items-center gap-4 text-white/30 group-hover:text-teal-400 transition-colors">
-                  <span className="font-mono text-sm uppercase tracking-wider">GitHub</span>
-                  <span className="text-2xl group-hover:translate-x-2 transition-transform">→</span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Connect Section */}
-      <section id="connect" className="min-h-screen flex items-center px-8 md:px-16 lg:px-24 py-32">
-        <div className="max-w-4xl">
-          <p className="text-teal-400 font-mono text-sm mb-4 tracking-wider">// CONNECT</p>
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight">
-            LET'S BUILD
-            <br />
-            SOMETHING
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">
-              TOGETHER
-            </span><span className="text-white">.</span>
-          </h2>
-          <p className="text-white/50 text-lg md:text-xl mb-12 max-w-xl">
-            Got a project in mind? Want to collaborate? Or just want to say hi?
-            I'd love to hear from you.
+          <p className="font-mono text-green-400 text-lg md:text-xl mb-8 max-w-xl mx-auto">
+            {'>'} SOFTWARE DEVELOPER FROM NEPAL_
+            <span className="animate-pulse">█</span>
           </p>
 
-          <div className="flex flex-wrap gap-6">
-            <a
-              href="mailto:hello@anjalishrestha.com.np"
-              className="group flex items-center gap-3 px-6 py-4 bg-teal-400 text-black font-semibold rounded-full hover:bg-teal-300 transition-all"
-            >
-              Say Hello
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
+          <div className="flex gap-4 justify-center flex-wrap">
+            <a href="#work" className="group px-6 py-3 bg-yellow-400 text-black font-mono font-bold hover:bg-yellow-300 transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(250,204,21,0.5)]">
+              [VIEW WORK]
             </a>
-            <a
-              href="https://linkedin.com/in/theanjali01"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-4 border border-white/20 rounded-full hover:border-teal-400 hover:text-teal-400 transition-all"
-            >
-              LinkedIn
+            <a href="https://journal.anjalishrestha.com.np" target="_blank" rel="noopener noreferrer"
+               className="px-6 py-3 border-2 border-cyan-400 text-cyan-400 font-mono font-bold hover:bg-cyan-400 hover:text-black transition-all">
+              [READ JOURNAL]
             </a>
-            <a
-              href="https://github.com/theanjali01"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-4 border border-white/20 rounded-full hover:border-teal-400 hover:text-teal-400 transition-all"
-            >
-              GitHub
+          </div>
+        </div>
+
+        {/* Floating Pixels */}
+        <div className="absolute top-20 left-20 w-4 h-4 bg-yellow-400 animate-pulse" />
+        <div className="absolute top-40 right-32 w-3 h-3 bg-cyan-400 animate-bounce" />
+        <div className="absolute bottom-32 left-40 w-5 h-5 bg-purple-500 animate-pulse" />
+        <div className="absolute bottom-20 right-20 w-4 h-4 bg-green-400 animate-bounce" />
+      </section>
+
+      {/* About */}
+      <section id="about" className="min-h-screen flex items-center px-8 py-20">
+        <div className="max-w-4xl mx-auto w-full">
+          <div className="mb-8 font-mono text-yellow-400">
+            {'>'} cat about.txt
+          </div>
+
+          <div className="border-2 border-white/20 p-8 md:p-12 relative">
+            {/* Corner decorations */}
+            <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-yellow-400 -translate-x-1 -translate-y-1" />
+            <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-yellow-400 translate-x-1 -translate-y-1" />
+            <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-yellow-400 -translate-x-1 translate-y-1" />
+            <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-yellow-400 translate-x-1 translate-y-1" />
+
+            <h2 className="text-3xl md:text-4xl font-black mb-6"
+              style={{ textShadow: '3px 3px 0 #0ea5e9' }}>
+              ABOUT ME
+            </h2>
+
+            <div className="space-y-4 text-white/80 font-mono leading-relaxed">
+              <p>
+                <span className="text-cyan-400">const</span> anjali = {'{'}
+              </p>
+              <p className="pl-6">
+                <span className="text-purple-400">role</span>: <span className="text-green-400">"Software Developer"</span>,
+              </p>
+              <p className="pl-6">
+                <span className="text-purple-400">location</span>: <span className="text-green-400">"Nepal 🇳🇵"</span>,
+              </p>
+              <p className="pl-6">
+                <span className="text-purple-400">skills</span>: [<span className="text-yellow-400">"React"</span>, <span className="text-yellow-400">"Next.js"</span>, <span className="text-yellow-400">"TypeScript"</span>, <span className="text-yellow-400">"Node.js"</span>],
+              </p>
+              <p className="pl-6">
+                <span className="text-purple-400">loves</span>: [<span className="text-yellow-400">"Clean Code"</span>, <span className="text-yellow-400">"Mountains"</span>, <span className="text-yellow-400">"Learning"</span>]
+              </p>
+              <p>{'}'}</p>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            {[
+              { label: 'PROJECTS', value: '10+' },
+              { label: 'SKILLS', value: '12+' },
+              { label: 'COFFEES', value: '∞' },
+              { label: 'BUGS FIXED', value: '999' },
+            ].map((stat) => (
+              <div key={stat.label} className="border border-white/20 p-4 text-center hover:border-yellow-400 transition-colors">
+                <div className="text-2xl md:text-3xl font-black text-yellow-400">{stat.value}</div>
+                <div className="text-xs font-mono text-white/50 mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Work */}
+      <section id="work" className="min-h-screen px-8 py-20">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8 font-mono text-yellow-400">
+            {'>'} ls projects/
+          </div>
+
+          <h2 className="text-3xl md:text-4xl font-black mb-12"
+            style={{ textShadow: '3px 3px 0 #8b5cf6' }}>
+            MY PROJECTS
+          </h2>
+
+          <div className="space-y-6">
+            {[
+              {
+                name: 'journal.anjalishrestha.com.np',
+                desc: 'Personal blog & travel journal',
+                tech: 'Next.js • PostgreSQL • Tailwind',
+                link: 'https://journal.anjalishrestha.com.np',
+                color: 'cyan'
+              },
+              {
+                name: 'fitflow-gym-app',
+                desc: 'Fitness tracking application',
+                tech: 'Next.js • Firebase • React',
+                link: 'https://github.com/theanjali01/fitflow-gym-app',
+                color: 'purple'
+              }
+            ].map((project, i) => (
+              <a
+                key={i}
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group block border-2 border-white/20 p-6 hover:border-${project.color}-400 transition-all hover:translate-x-2`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="font-mono text-yellow-400 text-sm mb-1">0{i + 1}</div>
+                    <h3 className={`text-xl md:text-2xl font-bold mb-2 group-hover:text-${project.color}-400 transition-colors`}>
+                      {project.name}
+                    </h3>
+                    <p className="text-white/60 mb-2">{project.desc}</p>
+                    <p className="font-mono text-xs text-white/40">{project.tech}</p>
+                  </div>
+                  <span className={`text-2xl group-hover:translate-x-2 transition-transform text-${project.color}-400`}>→</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Connect */}
+      <section id="connect" className="min-h-screen flex items-center px-8 py-20">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="mb-8 font-mono text-yellow-400">
+            {'>'} ./connect.sh
+          </div>
+
+          <h2 className="text-4xl md:text-6xl font-black mb-6"
+            style={{ textShadow: '4px 4px 0 #0ea5e9, 8px 8px 0 #8b5cf6' }}>
+            GAME OVER?
+          </h2>
+          <h3 className="text-2xl md:text-3xl font-black text-yellow-400 mb-8">
+            LET'S START A NEW LEVEL!
+          </h3>
+
+          <p className="font-mono text-white/60 mb-12 max-w-md mx-auto">
+            Ready to collaborate on your next project? Insert coin to continue...
+          </p>
+
+          <div className="flex flex-wrap gap-4 justify-center">
+            <a href="mailto:hello@anjalishrestha.com.np"
+               className="px-8 py-4 bg-yellow-400 text-black font-mono font-bold hover:scale-105 transition-transform hover:shadow-[0_0_30px_rgba(250,204,21,0.5)]">
+              [INSERT COIN] 📧
             </a>
-            <a
-              href="https://instagram.com/anjj_kkk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-4 border border-white/20 rounded-full hover:border-teal-400 hover:text-teal-400 transition-all"
-            >
-              Instagram
+            <a href="https://linkedin.com/in/theanjali01" target="_blank" rel="noopener noreferrer"
+               className="px-6 py-4 border-2 border-blue-500 text-blue-500 font-mono font-bold hover:bg-blue-500 hover:text-white transition-all">
+              LINKEDIN
+            </a>
+            <a href="https://github.com/theanjali01" target="_blank" rel="noopener noreferrer"
+               className="px-6 py-4 border-2 border-white text-white font-mono font-bold hover:bg-white hover:text-black transition-all">
+              GITHUB
+            </a>
+            <a href="https://instagram.com/anjj_kkk" target="_blank" rel="noopener noreferrer"
+               className="px-6 py-4 border-2 border-pink-500 text-pink-500 font-mono font-bold hover:bg-pink-500 hover:text-white transition-all">
+              INSTAGRAM
             </a>
           </div>
 
-          {/* Journal CTA */}
-          <div className="mt-24 p-8 border border-white/5 rounded-2xl bg-gradient-to-r from-teal-500/5 to-transparent">
-            <p className="text-white/40 font-mono text-sm mb-2">// ALSO CHECK OUT</p>
-            <a
-              href="https://journal.anjalishrestha.com.np"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4"
-            >
-              <span className="text-2xl font-bold group-hover:text-teal-400 transition-colors">
-                My Journal
-              </span>
-              <span className="text-teal-400 group-hover:translate-x-2 transition-transform">→</span>
+          {/* Journal Link */}
+          <div className="mt-16 p-6 border-2 border-dashed border-cyan-400/50">
+            <p className="font-mono text-cyan-400 mb-2">BONUS LEVEL UNLOCKED!</p>
+            <a href="https://journal.anjalishrestha.com.np" target="_blank" rel="noopener noreferrer"
+               className="text-xl font-bold hover:text-yellow-400 transition-colors">
+              Read My Journal →
             </a>
-            <p className="text-white/40 mt-2">Where I write about life, travel, and everything in between.</p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="px-8 md:px-16 lg:px-24 py-12 border-t border-white/5">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/30 font-mono text-sm">
-            © {new Date().getFullYear()} ANJALI SHRESTHA
-          </p>
-          <p className="text-white/20 font-mono text-sm">
-            MADE IN NEPAL 🇳🇵
+      <footer className="px-8 py-8 border-t border-white/10">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 font-mono text-sm text-white/40">
+          <p>© {new Date().getFullYear()} ANJALI SHRESTHA</p>
+          <p className="flex items-center gap-2">
+            MADE WITH <span className="text-red-500 animate-pulse">♥</span> IN NEPAL
           </p>
         </div>
       </footer>
