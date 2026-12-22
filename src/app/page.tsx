@@ -3,78 +3,38 @@
 import { useEffect, useState } from "react";
 
 export default function Home() {
-  const [booting, setBooting] = useState(true);
-  const [bootText, setBootText] = useState<string[]>([]);
-
-  const bootSequence = [
-    "ANJALI_OS v1.0.0",
-    "Loading modules...",
-    "├── creativity.exe ✓",
-    "├── code_skills.dll ✓",
-    "├── coffee_dependency.sys ✓",
-    "└── portfolio.app ✓",
-    "",
-    "All systems ready.",
-    "Welcome, visitor."
-  ];
+  const [typedText, setTypedText] = useState("");
+  const fullText = "SOFTWARE DEVELOPER FROM NEPAL_";
 
   useEffect(() => {
     let i = 0;
-    const interval = setInterval(() => {
-      if (i < bootSequence.length) {
-        setBootText(prev => [...prev, bootSequence[i]]);
+    const timer = setInterval(() => {
+      if (i < fullText.length) {
+        setTypedText(fullText.slice(0, i + 1));
         i++;
       } else {
-        clearInterval(interval);
-        setTimeout(() => setBooting(false), 800);
+        clearInterval(timer);
       }
-    }, 200);
-    return () => clearInterval(interval);
+    }, 80);
+    return () => clearInterval(timer);
   }, []);
 
-  if (booting) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center p-8">
-        <div className="font-mono text-green-400 text-sm md:text-base">
-          {bootText.map((line, i) => (
-            <div key={i} className="mb-1">
-              {line}
-              {i === bootText.length - 1 && <span className="animate-pulse">█</span>}
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
+  const skills = [
+    { name: "React", color: "text-cyan-400" },
+    { name: "Next.js", color: "text-white" },
+    { name: "TypeScript", color: "text-blue-400" },
+    { name: "Node.js", color: "text-green-400" },
+    { name: "Python", color: "text-yellow-400" },
+    { name: "PostgreSQL", color: "text-blue-300" },
+    { name: "Tailwind", color: "text-cyan-300" },
+    { name: "Git", color: "text-orange-400" },
+  ];
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-yellow-400 selection:text-black">
 
-      {/* Pac-Man Style Navigation */}
-      <nav className="fixed left-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-4">
-        {[
-          { id: 'home', icon: '●' },
-          { id: 'about', icon: '●' },
-          { id: 'work', icon: '●' },
-          { id: 'connect', icon: '●' },
-        ].map((item, i) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            className="text-yellow-400 text-xl hover:scale-150 transition-transform hover:drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]"
-            title={item.id}
-          >
-            {item.icon}
-          </a>
-        ))}
-        {/* Pac-Man */}
-        <div className="mt-4 text-2xl animate-bounce">
-          🟡
-        </div>
-      </nav>
-
       {/* Scanlines Overlay */}
-      <div className="fixed inset-0 pointer-events-none z-40 opacity-[0.03]"
+      <div className="fixed inset-0 pointer-events-none z-40 opacity-[0.02]"
         style={{
           backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, black 2px, black 4px)'
         }}
@@ -82,6 +42,13 @@ export default function Home() {
 
       {/* Hero */}
       <section id="home" className="min-h-screen flex items-center justify-center px-8 relative overflow-hidden">
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-0 -left-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob" />
+          <div className="absolute top-0 -right-40 w-80 h-80 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000" />
+          <div className="absolute -bottom-40 left-40 w-80 h-80 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000" />
+        </div>
+
         {/* Pixel Grid Background */}
         <div className="absolute inset-0 opacity-5"
           style={{
@@ -103,8 +70,8 @@ export default function Home() {
             ANJALI<span className="text-yellow-400">.</span>DEV
           </h1>
 
-          <p className="font-mono text-green-400 text-lg md:text-xl mb-8 max-w-xl mx-auto">
-            {'>'} SOFTWARE DEVELOPER FROM NEPAL_
+          <p className="font-mono text-green-400 text-lg md:text-xl mb-8 max-w-xl mx-auto h-8">
+            {'>'} {typedText}
             <span className="animate-pulse">█</span>
           </p>
 
@@ -112,10 +79,17 @@ export default function Home() {
             <a href="#work" className="group px-6 py-3 bg-yellow-400 text-black font-mono font-bold hover:bg-yellow-300 transition-all hover:scale-105 hover:shadow-[0_0_20px_rgba(250,204,21,0.5)]">
               [VIEW WORK]
             </a>
-            <a href="https://journal.anjalishrestha.com.np" target="_blank" rel="noopener noreferrer"
+            <a href="#connect"
                className="px-6 py-3 border-2 border-cyan-400 text-cyan-400 font-mono font-bold hover:bg-cyan-400 hover:text-black transition-all">
-              [READ JOURNAL]
+              [CONTACT ME]
             </a>
+          </div>
+
+          {/* Scroll indicator */}
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+              <div className="w-1 h-2 bg-white/50 rounded-full animate-pulse" />
+            </div>
           </div>
         </div>
 
@@ -126,14 +100,35 @@ export default function Home() {
         <div className="absolute bottom-20 right-20 w-4 h-4 bg-green-400 animate-bounce" />
       </section>
 
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-6 md:px-12 lg:px-20 border-y border-white/10">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8 font-mono text-yellow-400 text-center">
+            {'>'} cat skills.json
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            {skills.map((skill, i) => (
+              <div
+                key={skill.name}
+                className={`px-6 py-3 border border-white/20 font-mono text-sm hover:border-yellow-400 hover:scale-110 transition-all cursor-default ${skill.color}`}
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                {skill.name}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* About */}
-      <section id="about" className="min-h-screen flex items-center px-8 py-20">
-        <div className="max-w-4xl mx-auto w-full">
+      <section id="about" className="min-h-screen flex items-center justify-center px-6 md:px-12 lg:px-20 py-20">
+        <div className="max-w-4xl w-full">
           <div className="mb-8 font-mono text-yellow-400">
             {'>'} cat about.txt
           </div>
 
-          <div className="border-2 border-white/20 p-8 md:p-12 relative">
+          <div className="border-2 border-white/20 p-8 md:p-12 relative hover:border-yellow-400/50 transition-colors">
             {/* Corner decorations */}
             <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-yellow-400 -translate-x-1 -translate-y-1" />
             <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-yellow-400 translate-x-1 -translate-y-1" />
@@ -150,19 +145,27 @@ export default function Home() {
                 <span className="text-cyan-400">const</span> anjali = {'{'}
               </p>
               <p className="pl-6">
-                <span className="text-purple-400">role</span>: <span className="text-green-400">"Software Developer"</span>,
+                <span className="text-purple-400">role</span>: <span className="text-green-400">&quot;Software Developer&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-purple-400">location</span>: <span className="text-green-400">"Nepal 🇳🇵"</span>,
+                <span className="text-purple-400">location</span>: <span className="text-green-400">&quot;Nepal 🇳🇵&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-purple-400">skills</span>: [<span className="text-yellow-400">"React"</span>, <span className="text-yellow-400">"Next.js"</span>, <span className="text-yellow-400">"TypeScript"</span>, <span className="text-yellow-400">"Node.js"</span>],
+                <span className="text-purple-400">education</span>: <span className="text-green-400">&quot;Computer Science&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-purple-400">loves</span>: [<span className="text-yellow-400">"Clean Code"</span>, <span className="text-yellow-400">"Mountains"</span>, <span className="text-yellow-400">"Learning"</span>]
+                <span className="text-purple-400">interests</span>: [<span className="text-yellow-400">&quot;Web Dev&quot;</span>, <span className="text-yellow-400">&quot;UI/UX&quot;</span>, <span className="text-yellow-400">&quot;Open Source&quot;</span>],
+              </p>
+              <p className="pl-6">
+                <span className="text-purple-400">loves</span>: [<span className="text-yellow-400">&quot;Clean Code&quot;</span>, <span className="text-yellow-400">&quot;Mountains&quot;</span>, <span className="text-yellow-400">&quot;Learning&quot;</span>]
               </p>
               <p>{'}'}</p>
             </div>
+
+            <p className="mt-8 text-white/60 leading-relaxed">
+              I&apos;m a passionate developer who loves building beautiful, functional web applications.
+              When I&apos;m not coding, you&apos;ll find me exploring the mountains of Nepal or learning something new.
+            </p>
           </div>
 
           {/* Stats */}
@@ -173,8 +176,8 @@ export default function Home() {
               { label: 'COFFEES', value: '∞' },
               { label: 'BUGS FIXED', value: '999' },
             ].map((stat) => (
-              <div key={stat.label} className="border border-white/20 p-4 text-center hover:border-yellow-400 transition-colors">
-                <div className="text-2xl md:text-3xl font-black text-yellow-400">{stat.value}</div>
+              <div key={stat.label} className="border border-white/20 p-4 text-center hover:border-yellow-400 hover:scale-105 transition-all group">
+                <div className="text-2xl md:text-3xl font-black text-yellow-400 group-hover:scale-110 transition-transform">{stat.value}</div>
                 <div className="text-xs font-mono text-white/50 mt-1">{stat.label}</div>
               </div>
             ))}
@@ -182,9 +185,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Work */}
-      <section id="work" className="min-h-screen px-8 py-20">
+      {/* Currently Section */}
+      <section className="py-20 px-6 md:px-12 lg:px-20 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent">
         <div className="max-w-4xl mx-auto">
+          <div className="mb-8 font-mono text-yellow-400 text-center">
+            {'>'} ./status.sh
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="border border-green-400/30 p-6 hover:border-green-400 transition-colors">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="w-3 h-3 bg-green-400 rounded-full animate-pulse" />
+                <span className="font-mono text-green-400 text-sm">CURRENTLY LEARNING</span>
+              </div>
+              <ul className="space-y-2 text-white/70 font-mono text-sm">
+                <li>→ Advanced TypeScript patterns</li>
+                <li>→ System Design</li>
+                <li>→ Cloud Architecture (AWS)</li>
+              </ul>
+            </div>
+
+            <div className="border border-cyan-400/30 p-6 hover:border-cyan-400 transition-colors">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="w-3 h-3 bg-cyan-400 rounded-full animate-pulse" />
+                <span className="font-mono text-cyan-400 text-sm">CURRENTLY BUILDING</span>
+              </div>
+              <ul className="space-y-2 text-white/70 font-mono text-sm">
+                <li>→ Portfolio website (this!)</li>
+                <li>→ Open source contributions</li>
+                <li>→ Side projects</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Work */}
+      <section id="work" className="min-h-screen flex flex-col items-center justify-center px-6 md:px-12 lg:px-20 py-20">
+        <div className="max-w-4xl w-full">
           <div className="mb-8 font-mono text-yellow-400">
             {'>'} ls projects/
           </div>
@@ -195,49 +233,90 @@ export default function Home() {
           </h2>
 
           <div className="space-y-6">
-            {[
-              {
-                name: 'journal.anjalishrestha.com.np',
-                desc: 'Personal blog & travel journal',
-                tech: 'Next.js • PostgreSQL • Tailwind',
-                link: 'https://journal.anjalishrestha.com.np',
-                color: 'cyan'
-              },
-              {
-                name: 'fitflow-gym-app',
-                desc: 'Fitness tracking application',
-                tech: 'Next.js • Firebase • React',
-                link: 'https://github.com/theanjali01/fitflow-gym-app',
-                color: 'purple'
-              }
-            ].map((project, i) => (
-              <a
-                key={i}
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group block border-2 border-white/20 p-6 hover:border-${project.color}-400 transition-all hover:translate-x-2`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="font-mono text-yellow-400 text-sm mb-1">0{i + 1}</div>
-                    <h3 className={`text-xl md:text-2xl font-bold mb-2 group-hover:text-${project.color}-400 transition-colors`}>
-                      {project.name}
-                    </h3>
-                    <p className="text-white/60 mb-2">{project.desc}</p>
-                    <p className="font-mono text-xs text-white/40">{project.tech}</p>
+            {/* Project 1 - Cyan theme */}
+            <a
+              href="https://journal.anjalishrestha.com.np"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block border-2 border-white/20 p-6 hover:border-cyan-400 transition-all hover:translate-x-2 hover:shadow-[0_0_30px_rgba(34,211,238,0.1)]"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="font-mono text-yellow-400 text-sm mb-1">01</div>
+                  <h3 className="text-xl md:text-2xl font-bold mb-2 group-hover:text-cyan-400 transition-colors">
+                    journal.anjalishrestha.com.np
+                  </h3>
+                  <p className="text-white/60 mb-3">Personal blog & travel journal where I share my adventures and thoughts.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-cyan-400/10 text-cyan-400 text-xs font-mono">Next.js</span>
+                    <span className="px-2 py-1 bg-cyan-400/10 text-cyan-400 text-xs font-mono">PostgreSQL</span>
+                    <span className="px-2 py-1 bg-cyan-400/10 text-cyan-400 text-xs font-mono">Tailwind</span>
                   </div>
-                  <span className={`text-2xl group-hover:translate-x-2 transition-transform text-${project.color}-400`}>→</span>
                 </div>
-              </a>
-            ))}
+                <span className="text-2xl group-hover:translate-x-2 transition-transform text-cyan-400">→</span>
+              </div>
+            </a>
+
+            {/* Project 2 - Purple theme */}
+            <a
+              href="https://github.com/theanjali01/fitflow-gym-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block border-2 border-white/20 p-6 hover:border-purple-400 transition-all hover:translate-x-2 hover:shadow-[0_0_30px_rgba(192,132,252,0.1)]"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="font-mono text-yellow-400 text-sm mb-1">02</div>
+                  <h3 className="text-xl md:text-2xl font-bold mb-2 group-hover:text-purple-400 transition-colors">
+                    fitflow-gym-app
+                  </h3>
+                  <p className="text-white/60 mb-3">Fitness tracking application to help users achieve their health goals.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-purple-400/10 text-purple-400 text-xs font-mono">React</span>
+                    <span className="px-2 py-1 bg-purple-400/10 text-purple-400 text-xs font-mono">Firebase</span>
+                    <span className="px-2 py-1 bg-purple-400/10 text-purple-400 text-xs font-mono">Node.js</span>
+                  </div>
+                </div>
+                <span className="text-2xl group-hover:translate-x-2 transition-transform text-purple-400">→</span>
+              </div>
+            </a>
+
+            {/* Project 3 - Green theme - This portfolio */}
+            <div className="border-2 border-white/20 p-6 border-dashed opacity-70">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <div className="font-mono text-yellow-400 text-sm mb-1">03</div>
+                  <h3 className="text-xl md:text-2xl font-bold mb-2 text-green-400">
+                    anjalishrestha.com.np
+                  </h3>
+                  <p className="text-white/60 mb-3">This retro-styled portfolio website you&apos;re viewing right now!</p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 bg-green-400/10 text-green-400 text-xs font-mono">Next.js</span>
+                    <span className="px-2 py-1 bg-green-400/10 text-green-400 text-xs font-mono">TypeScript</span>
+                    <span className="px-2 py-1 bg-green-400/10 text-green-400 text-xs font-mono">Tailwind</span>
+                  </div>
+                </div>
+                <span className="text-sm font-mono text-green-400 border border-green-400 px-2 py-1">LIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <a
+              href="https://github.com/theanjali01"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-mono text-white/50 hover:text-yellow-400 transition-colors"
+            >
+              View more on GitHub →
+            </a>
           </div>
         </div>
       </section>
 
       {/* Connect */}
-      <section id="connect" className="min-h-screen flex items-center px-8 py-20">
-        <div className="max-w-4xl mx-auto text-center">
+      <section id="connect" className="min-h-screen flex items-center justify-center px-6 md:px-12 lg:px-20 py-20">
+        <div className="max-w-4xl w-full text-center">
           <div className="mb-8 font-mono text-yellow-400">
             {'>'} ./connect.sh
           </div>
@@ -247,7 +326,7 @@ export default function Home() {
             GAME OVER?
           </h2>
           <h3 className="text-2xl md:text-3xl font-black text-yellow-400 mb-8">
-            LET'S START A NEW LEVEL!
+            LET&apos;S START A NEW LEVEL!
           </h3>
 
           <p className="font-mono text-white/60 mb-12 max-w-md mx-auto">
@@ -274,7 +353,7 @@ export default function Home() {
           </div>
 
           {/* Journal Link */}
-          <div className="mt-16 p-6 border-2 border-dashed border-cyan-400/50">
+          <div className="mt-16 p-6 border-2 border-dashed border-cyan-400/50 hover:border-cyan-400 transition-colors">
             <p className="font-mono text-cyan-400 mb-2">BONUS LEVEL UNLOCKED!</p>
             <a href="https://journal.anjalishrestha.com.np" target="_blank" rel="noopener noreferrer"
                className="text-xl font-bold hover:text-yellow-400 transition-colors">
