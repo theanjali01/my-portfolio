@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
   const [typedText, setTypedText] = useState("");
-  const fullText = "SOFTWARE DEVELOPER FROM NEPAL_";
+  const fullText = "BUILDING THE FUTURE WITH AI_";
 
   useEffect(() => {
     let i = 0;
@@ -20,14 +20,14 @@ export default function Home() {
   }, []);
 
   const skills = [
-    { name: "React", color: "text-cyan-400" },
-    { name: "Next.js", color: "text-white" },
-    { name: "TypeScript", color: "text-blue-400" },
-    { name: "Node.js", color: "text-green-400" },
     { name: "Python", color: "text-yellow-400" },
-    { name: "PostgreSQL", color: "text-blue-300" },
-    { name: "Tailwind", color: "text-cyan-300" },
-    { name: "Git", color: "text-orange-400" },
+    { name: "PyTorch", color: "text-orange-400" },
+    { name: "LangChain", color: "text-green-400" },
+    { name: "OpenAI", color: "text-cyan-400" },
+    { name: "HuggingFace", color: "text-yellow-300" },
+    { name: "FastAPI", color: "text-teal-400" },
+    { name: "Docker", color: "text-blue-400" },
+    { name: "AWS", color: "text-orange-300" },
   ];
 
   return (
@@ -144,7 +144,7 @@ export default function Home() {
                 <span className="text-cyan-400">const</span> anjali = {'{'}
               </p>
               <p className="pl-4 md:pl-6">
-                <span className="text-purple-400">role</span>: <span className="text-green-400">&quot;Software Developer&quot;</span>,
+                <span className="text-purple-400">role</span>: <span className="text-green-400">&quot;AI Engineer&quot;</span>,
               </p>
               <p className="pl-4 md:pl-6">
                 <span className="text-purple-400">location</span>: <span className="text-green-400">&quot;Nepal 🇳🇵&quot;</span>,
@@ -153,7 +153,7 @@ export default function Home() {
                 <span className="text-purple-400">education</span>: <span className="text-green-400">&quot;Computer Science&quot;</span>,
               </p>
               <p className="pl-4 md:pl-6">
-                <span className="text-purple-400">interests</span>: [<span className="text-yellow-400">&quot;Web Dev&quot;</span>, <span className="text-yellow-400">&quot;UI/UX&quot;</span>, <span className="text-yellow-400">&quot;Open Source&quot;</span>],
+                <span className="text-purple-400">interests</span>: [<span className="text-yellow-400">&quot;AI/ML&quot;</span>, <span className="text-yellow-400">&quot;LLMs&quot;</span>, <span className="text-yellow-400">&quot;Automation&quot;</span>],
               </p>
               <p className="pl-4 md:pl-6">
                 <span className="text-purple-400">loves</span>: [<span className="text-yellow-400">&quot;Clean Code&quot;</span>, <span className="text-yellow-400">&quot;Mountains&quot;</span>, <span className="text-yellow-400">&quot;Learning&quot;</span>]
@@ -162,8 +162,8 @@ export default function Home() {
             </div>
 
             <p className="mt-6 text-white/60 leading-relaxed text-sm md:text-base">
-              I&apos;m a passionate developer who loves building beautiful, functional web applications.
-              When I&apos;m not coding, you&apos;ll find me exploring the mountains of Nepal or learning something new.
+              I&apos;m passionate about AI and building intelligent systems that solve real problems.
+              When I&apos;m not training models, you&apos;ll find me exploring the mountains of Nepal or experimenting with new tech.
             </p>
           </div>
 
@@ -198,9 +198,9 @@ export default function Home() {
                 <span className="font-mono text-green-400 text-sm">CURRENTLY LEARNING</span>
               </div>
               <ul className="space-y-2 text-white/70 font-mono text-sm">
-                <li>→ Advanced TypeScript patterns</li>
-                <li>→ System Design</li>
-                <li>→ Cloud Architecture (AWS)</li>
+                <li>→ Fine-tuning LLMs</li>
+                <li>→ AI Agents & RAG</li>
+                <li>→ MLOps & Deployment</li>
               </ul>
             </div>
 
@@ -210,9 +210,9 @@ export default function Home() {
                 <span className="font-mono text-cyan-400 text-sm">CURRENTLY BUILDING</span>
               </div>
               <ul className="space-y-2 text-white/70 font-mono text-sm">
-                <li>→ Portfolio website (this!)</li>
-                <li>→ Open source contributions</li>
-                <li>→ Side projects</li>
+                <li>→ AI-powered tools</li>
+                <li>→ Automation workflows</li>
+                <li>→ Open source AI projects</li>
               </ul>
             </div>
           </div>
